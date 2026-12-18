@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerMenu"
+    android:layout_width="280dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:orientation="vertical"
+    android:background="#1C1C1E"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lunar Guide"
+        android:textColor="#F5F5F7"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="달 관측 가이드"
+        android:textColor="#8E8E93"
+        android:textSize="14sp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnMenuToday"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="오늘의 달"
+        android:textColor="#F5F5F7"
+        android:textStyle="bold"
+        android:backgroundTint="#2C2C2E" />
+
+    <Button
+        android:id="@+id/btnCalendar"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="음력 캘린더"
+        android:textColor="#F5F5F7"
+        android:textStyle="bold"
+        android:backgroundTint="#2C2C2E"
+        android:layout_marginTop="10dp" />
+
+    <Button
+        android:id="@+id/btnMemo"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="관측 기록 보기"
+        android:textColor="#F5F5F7"
+        android:textStyle="bold"
+        android:backgroundTint="#2C2C2E"
+        android:layout_marginTop="10dp" />
+
+    <Button
+        android:id="@+id/btnCompass"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="달 나침반"
+        android:textColor="#F5F5F7"
+        android:textStyle="bold"
+        android:backgroundTint="#2C2C2E"
+        android:layout_marginTop="10dp" />
+
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="위치 설정"
+        android:textColor="#F5F5F7"
+        android:textStyle="bold"
+        android:backgroundTint="#2C2C2E"
+        android:layout_marginTop="10dp" />
+
+    <Button
+        android:id="@+id/btnCloseMenu"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="메뉴 닫기"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#636366"
+        android:layout_marginTop="28dp" />
+
+</LinearLayout>

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000">
+
+        <LinearLayout
+            android:id="@+id/baseLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:paddingTop="22dp"
+            android:paddingBottom="28dp">
+
+            <!-- 상단 영역 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <Button
+                    android:id="@+id/btnOpenMenu"
+                    android:layout_width="52dp"
+                    android:layout_height="44dp"
+                    android:text="☰"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    android:textColor="#F5F5F7"
+                    android:backgroundTint="#1C1C1E" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Lunar Guide"
+                        android:textColor="#F5F5F7"
+                        android:textSize="25sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="52dp"
+                    android:layout_height="44dp"
+                    android:visibility="invisible" />
+
+            </LinearLayout>
+
+            <!-- 달 메인 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="16dp"
+                android:layout_marginTop="26dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="오늘의 달"
+                    android:textColor="#F5F5F7"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="달 위상과 관측 가능성을 확인합니다."
+                    android:textColor="#8E8E93"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp" />
+
+                <FrameLayout
+                    android:id="@+id/skyLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="310dp"
+                    android:background="#050505"
+                    android:layout_marginTop="16dp">
+
+                    <com.example.moon.StarBilliardView
+                        android:id="@+id/starView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="22dp"
+                        android:paddingBottom="18dp">
+
+                        <ImageView
+                            android:id="@+id/imgMoon"
+                            android:layout_width="225dp"
+                            android:layout_height="225dp"
+                            android:src="@drawable/moon_full"
+                            android:scaleType="fitCenter"
+                            android:adjustViewBounds="true" />
+
+                        <TextView
+                            android:id="@+id/tvMoonPhase"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="달 위상: 조회 전"
+                            android:textColor="#F5F5F7"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:gravity="center"
+                            android:layout_marginTop="14dp" />
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- 관측 날짜 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="18dp"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="관측 날짜"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSelectedMainDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="선택 날짜: -"
+                    android:textColor="#F5F5F7"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="#2C2C2E"
+                    android:padding="16dp"
+                    android:layout_marginTop="12dp" />
+
+                <Button
+                    android:id="@+id/btnSelectDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:backgroundTint="#2685E0"
+                    android:text="날짜 선택하기"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLoadMoon"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#2685E0"
+                android:text="달 정보 조회"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- 달 정보 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="18dp"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="달 정보"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMoonInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="달 밝기: -\n월출 시간: -\n월몰 시간: -"
+                    android:textColor="#E5E5EA"
+                    android:textSize="16sp"
+                    android:lineSpacingExtra="7dp"
+                    android:background="#2C2C2E"
+                    android:padding="16dp"
+                    android:layout_marginTop="12dp" />
+
+            </LinearLayout>
+
+            <!-- 날씨 정보 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="18dp"
+                android:layout_marginTop="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="날씨 정보"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWeatherInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="구름량: -\n강수량: -\n기온: -"
+                    android:textColor="#E5E5EA"
+                    android:textSize="16sp"
+                    android:lineSpacingExtra="7dp"
+                    android:background="#2C2C2E"
+                    android:padding="16dp"
+                    android:layout_marginTop="12dp" />
+
+            </LinearLayout>
+
+            <!-- 관측 점수 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="18dp"
+                android:layout_marginTop="14dp">
+
+                <TextView
+                    android:id="@+id/tvScoreTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="달 관측 점수"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/progressScore"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="0"
+                    android:layout_marginTop="16dp" />
+
+                <TextView
+                    android:id="@+id/tvScoreResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="관측 추천도: 조회 전"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_marginTop="15dp" />
+
+            </LinearLayout>
+
+            <!-- 관측 기록 카드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1C1C1E"
+                android:padding="18dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="28dp">
+
+                <TextView
+                    android:id="@+id/tvMemoTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="관측 기록"
+                    android:textColor="#F5F5F7"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="오늘의 관측 만족도"
+                    android:textColor="#8E8E93"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="14dp" />
+
+                <RatingBar
+                    android:id="@+id/ratingMoon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="0.5"
+                    android:rating="0"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="8dp" />
+
+                <EditText
+                    android:id="@+id/edtMemo"
+                    android:layout_width="match_parent"
+                    android:layout_height="125dp"
+                    android:hint="오늘 달 관측 메모를 입력하세요"
+                    android:textColor="#F5F5F7"
+                    android:textColorHint="#8E8E93"
+                    android:background="#2C2C2E"
+                    android:gravity="top"
+                    android:padding="15dp"
+                    android:layout_marginTop="14dp" />
+
+                <Button
+                    android:id="@+id/btnSaveRecord"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="사진과 함께 관측 기록 저장"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:backgroundTint="#30D158"
+                    android:layout_marginTop="15dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/drawer_menu_common" />
+
+</androidx.drawerlayout.widget.DrawerLayout>
